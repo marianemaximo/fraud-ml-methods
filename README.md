@@ -44,7 +44,7 @@ Um "modelo" que responde sempre "não é fraude" tem **99,63% de acurácia** e *
 - O boosting ordena melhor no geral (ROC-AUC e PR-AUC mais altas).
 - O resultado não é uniforme: no recall do 1% mais suspeito, a regressão logística e o Isolation Forest ficaram à frente.
 - O Isolation Forest **não usa rótulo** e mesmo assim ficou próximo da logística.
-- Todos os PR-AUC são baixos, porque o padrão de fraude do período de teste quase não aparece no treino.
+- Todos os PR-AUC são baixos. Uma causa provável é que o padrão dominante no período de teste aparece no treino só nos meses 6 a 8, mas isso não foi testado isoladamente.
 
 ### 3. Validação aleatória infla o resultado
 Mesmo modelo (LightGBM), mesmos dados:
@@ -69,7 +69,7 @@ Custo: fraude não detectada custa o valor da transação, e cada alerta falso c
 
 Os cortes escolhidos ficaram entre 0,003 e 0,010, muito abaixo de 0,5.
 
-**Com drift (split temporal):** o modelo quase não reduz o custo (34.468 sem modelo, 34.268 com corte 0,5, 34.274 com corte por custo). Aqui o corte não ajuda, porque o modelo não está funcionando.
+**Com drift (split temporal):** o modelo quase não reduz o custo (34.468 sem modelo, 34.268 com corte 0,5, 34.274 com corte por custo). Aqui o corte quase não ajuda, porque o modelo mal reduz o custo.
 
 ## Limitações
 
